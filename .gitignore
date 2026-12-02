@@ -1,0 +1,9 @@
+# This repo lives in the Downloads folder: ignore everything except website files.
+/*
+!/.gitignore
+!/index.html
+!/brinely-logo.jpeg
+!/googlea1e277ed7abde1b0.html
+!/robots.txt
+!/sitemap.xml
+!/hatcheries/
