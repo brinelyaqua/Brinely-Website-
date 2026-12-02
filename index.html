@@ -2042,7 +2042,7 @@ const val = id => document.getElementById(id).value.trim();
 
 /* Hero quick-request card */
 /* Lead capture → Google Sheet (Apps Script web app) */
-const LEADS_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+const LEADS_URL = 'https://script.google.com/macros/s/AKfycbxIktLQkFEVb6i8e5zdcUqwrwnkt3lbVIpA6liax_Yjpwoe6st0CyCEmb71fq0T01d_/exec';
 function saveLead(source, data) {
   if (!/^https:\/\/script\.google\.com\//.test(LEADS_URL)) return;
   const payload = JSON.stringify(Object.assign({
