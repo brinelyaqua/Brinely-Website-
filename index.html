@@ -2041,6 +2041,23 @@ function toggleFaq(btn) {
 const val = id => document.getElementById(id).value.trim();
 
 /* Hero quick-request card */
+/* Lead capture → Google Sheet (Apps Script web app) */
+const LEADS_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+function saveLead(source, data) {
+  if (!/^https:\/\/script\.google\.com\//.test(LEADS_URL)) return;
+  const payload = JSON.stringify(Object.assign({
+    source,
+    page: location.href,
+    ua: navigator.userAgent,
+  }, data));
+  try {
+    const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+    if (navigator.sendBeacon && navigator.sendBeacon(LEADS_URL, blob)) return;
+  } catch (e) {}
+  fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }).catch(() => {});
+}
+
 function heroQuote() {
   const species = val('hc-species'), qty = val('hc-qty'), state = val('hc-state');
   const sample = document.getElementById('hc-sample').checked;
@@ -2052,6 +2069,7 @@ function heroQuote() {
     state ? `📍 *State:* ${state}`          : '',
     sample ? '🎁 *Please send me a free sample first*' : '',
   ].filter(Boolean).join('\n');
+  saveLead('Hero quick form', { species, qty, state, sample: sample ? 'Yes' : 'No' });
   window.open('https://wa.me/918838262061?text=' + encodeURIComponent(lines), '_blank');
 }
 const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2137,6 +2155,7 @@ function submitSample() {
     state ? `📍 *State:* ${state}` : '',
     place ? `🏡 *Village/District:* ${place}` : '',
   ].filter(Boolean).join('\n');
+  saveLead('Free sample popup', { name, mobile: mob, species, state, place, sample: 'Yes' });
   window.open('https://wa.me/918838262061?text=' + encodeURIComponent(lines), '_blank');
   if (window.gtag) gtag('event', 'sample_request_submit', { species, state });
 
@@ -2171,6 +2190,10 @@ function submitForm() {
     notes ? `📝 *Notes:* ${notes}`               : '',
   ].filter(Boolean).join('\n');
 
+  saveLead('Consultation form', {
+    name, mobile: mob, state, pond, need, stockingDate: date, notes,
+    species: s.species, qty: s.qty, pl: s.pl, brood: s.brood, salinity: s.sal,
+  });
   const waUrl = 'https://wa.me/918838262061?text=' + encodeURIComponent(lines);
   window.open(waUrl, '_blank');
 
