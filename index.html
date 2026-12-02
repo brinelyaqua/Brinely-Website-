@@ -359,9 +359,11 @@ section{padding:88px 20px}
 }
 .prod-card.seeds .prod-icon{background:var(--teal-bg)}
 .prod-card.feed  .prod-icon{background:#EEF2FF}
+.prod-logo{width:72px;height:72px;padding:0;overflow:hidden;border:2px solid var(--border-t);box-shadow:var(--sh-sm);background:#fff}
+.prod-logo img{width:100%;height:100%;object-fit:cover;display:block}
 
 .prod-tag{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.prod-card.seeds .prod-tag{color:var(--teal-dark)}
+.prod-card.seeds .prod-tag{color:var(--teal-dark);font-size:14px;font-weight:900;letter-spacing:.12em}
 .prod-card.feed  .prod-tag{color:var(--navy-mid)}
 
 .prod-h{
@@ -450,23 +452,64 @@ section{padding:88px 20px}
 /* ═══════════════════════════════════
    HOW IT WORKS
 ═══════════════════════════════════ */
-.steps-grid{margin-top:52px;display:grid;grid-template-columns:1fr;gap:14px}
+.steps-grid{margin-top:52px;display:grid;grid-template-columns:1fr;gap:18px}
 .step-card{
+  --acc:var(--teal);--acc-bg:var(--teal-bg);
+  position:relative;overflow:hidden;
   background:#fff;border:1.5px solid var(--border);
-  border-radius:var(--rxl);padding:26px 22px;
-  display:grid;grid-template-columns:50px 1fr;gap:16px;
-  box-shadow:var(--sh-sm);transition:box-shadow .2s,border-color .2s;
+  border-radius:var(--rxl);padding:30px 24px 24px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:var(--sh-sm);transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-.step-card:hover{box-shadow:var(--sh-md);border-color:var(--border-t)}
+.step-card::before{content:'';position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--acc),transparent)}
+.step-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:var(--acc)}
+.step-num{
+  position:absolute;right:16px;top:6px;pointer-events:none;
+  font-family:'DM Serif Display',serif;font-size:5.5rem;line-height:1;
+  color:var(--acc);opacity:.09;
+}
+.step-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .step-circle{
-  width:50px;height:50px;border-radius:50%;flex-shrink:0;
-  background:var(--teal-bg);border:1.5px solid var(--border-t);
-  display:flex;align-items:center;justify-content:center;
-  font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--teal-dark);
+  width:52px;height:52px;border-radius:16px;flex-shrink:0;
+  background:var(--acc-bg);border:1.5px solid var(--acc);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  transition:transform .25s;
 }
-.step-time{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:4px}
-.step-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px;letter-spacing:-.01em}
-.step-desc{font-size:13px;color:var(--text-body);line-height:1.75}
+.step-card:hover .step-circle{transform:rotate(-8deg) scale(1.08)}
+.step-time{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;
+  font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 35%,transparent);
+}
+.step-time::before{content:'⏱';font-size:13px;letter-spacing:0}
+.step-label{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.step-title{font-family:'DM Serif Display',serif;font-size:1.4rem;line-height:1.2;color:var(--navy);letter-spacing:-.01em}
+.step-desc{font-size:14px;color:var(--text-body);line-height:1.8}
+.step-desc b{color:var(--navy)}
+.step-get{
+  margin-top:auto;display:flex;gap:8px;align-items:flex-start;
+  background:var(--acc-bg);border-left:3px solid var(--acc);border-radius:10px;
+  padding:10px 12px;font-size:13px;color:var(--text);line-height:1.6;
+}
+.step-get strong{color:var(--acc);white-space:nowrap}
+.step-card.s1{--acc:#00A896;--acc-bg:#E6FAF8}
+.step-card.s2{--acc:#2563EB;--acc-bg:#EFF6FF}
+.step-card.s3{--acc:#D97706;--acc-bg:#FFFBEB}
+.step-card.s4{--acc:#7C3AED;--acc-bg:#F5F3FF}
+.step-card.s5{--acc:#059669;--acc-bg:#ECFDF5}
+.step-cta{
+  background:linear-gradient(145deg,var(--navy),var(--navy-mid));border-color:transparent;color:#fff;justify-content:center;
+}
+.step-cta::before{background:linear-gradient(90deg,var(--teal-light),transparent)}
+.step-cta:hover{border-color:var(--teal-light)}
+.step-cta .step-title{color:#fff;font-size:1.6rem}
+.step-cta .step-desc{color:rgba(255,255,255,.75)}
+.step-cta-btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.step-cta-btns a{display:block;text-align:center;padding:12px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.step-cta-btns .a1{background:var(--teal);color:#fff}
+.step-cta-btns .a2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.step-cta-btns a:hover{filter:brightness(1.1)}
 
 /* ═══════════════════════════════════
    COMPARISON
@@ -856,6 +899,63 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
 .req-summary-body b{color:var(--navy)}
 
 /* ═══════════════════════════════════
+   FREE SAMPLE POPUP
+═══════════════════════════════════ */
+.sp-overlay{
+  position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(17,30,82,.55);backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+}
+.sp-overlay.open{opacity:1;visibility:visible}
+.sp-modal{
+  position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;
+  background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.3);
+  transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+}
+.sp-overlay.open .sp-modal{transform:none}
+.sp-top{
+  background:linear-gradient(135deg,var(--navy),var(--navy-mid) 60%,#0d6e7a);color:#fff;
+  padding:28px 26px 22px;border-radius:22px 22px 0 0;position:relative;overflow:hidden;
+}
+.sp-top::after{content:'🦐';position:absolute;right:-10px;bottom:-24px;font-size:7rem;opacity:.12;transform:rotate(-15deg)}
+.sp-badge{display:inline-block;background:var(--gold);color:var(--navy-dark);font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.sp-h{font-family:'DM Serif Display',serif;font-size:1.75rem;line-height:1.15;margin:12px 0 8px;color:#fff}
+.sp-h em{color:var(--teal-light);font-style:italic}
+.sp-sub{font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.6}
+.sp-close{
+  position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.15);color:#fff;font-size:20px;line-height:1;
+}
+.sp-close:hover{background:rgba(255,255,255,.3)}
+.sp-body{padding:22px 26px 24px;display:flex;flex-direction:column;gap:12px}
+.sp-body .form-group{display:flex;flex-direction:column;gap:6px}
+.sp-perks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.sp-perks span{font-size:12px;font-weight:600;color:var(--teal-dark);background:var(--teal-bg);border-radius:999px;padding:4px 10px}
+.sp-row{display:flex;gap:10px}
+.sp-row>*{flex:1;min-width:0}
+.sp-submit{
+  width:100%;border:0;border-radius:12px;padding:14px;margin-top:4px;
+  background:var(--green);color:#fff;font-size:15px;font-weight:800;
+  box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .2s,filter .2s;
+}
+.sp-submit:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.sp-fine{font-size:11.5px;color:var(--text-muted);text-align:center;line-height:1.5}
+.sp-err{display:none;font-size:12.5px;color:var(--red);background:var(--red-bg);border-radius:8px;padding:8px 10px}
+.sp-done{display:none;text-align:center;padding:30px 26px}
+.sp-done-ico{font-size:3rem}
+.sp-done h3{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--navy);margin:8px 0}
+.sp-done p{font-size:14px;color:var(--text-body);line-height:1.7}
+.sp-fab{
+  position:fixed;left:16px;bottom:24px;z-index:400;border:0;
+  display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),#F97316);color:#fff;font-size:14px;font-weight:800;
+  box-shadow:0 6px 22px rgba(249,115,22,.4);animation:spPulse 2.6s ease-in-out infinite;
+}
+.sp-fab:hover{animation:none;transform:scale(1.05)}
+@keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.sp-fab{animation:none}.sp-modal{transition:none}}
+
+/* ═══════════════════════════════════
    WA FAB
 ═══════════════════════════════════ */
 .wa-fab{
@@ -1075,10 +1175,10 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
     <div class="products-grid">
       <!-- Seeds -->
       <div class="prod-card seeds reveal" id="seeds">
-        <div class="prod-icon">🦐</div>
+        <div class="prod-icon prod-logo"><img src="brinely-logo.jpeg" alt="Brinely logo"></div>
         <div class="prod-tag">Shrimp Seed Advisory</div>
         <h3 class="prod-h">Verified, disease-free Vannamei PL and Monodon PL from certified hatcheries</h3>
-        <p class="prod-p">Your post-larvae quality determines 70% of your crop outcome. We compare hatcheries, verify PCR certifications, check survival history, and match you to the best available seed — at no extra cost.</p>
+        <p class="prod-p">Your post-larvae quality determines 90% of your crop outcome. We compare hatcheries, verify PCR certifications, check survival history, and match you to the best available seed — at no extra cost.</p>
         <ul class="prod-list">
           <li>SPF-certified broodstock verification</li>
           <li>WSSV-free PCR report cross-checking</li>
@@ -1161,7 +1261,7 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
     </div>
 
     <div class="sample-cta reveal">
-      <a href="https://wa.me/918838262061?text=Hi%2C+I%27d+like+a+free+PL+sample+before+booking+my+seed" class="btn-primary" target="_blank" rel="noopener noreferrer">🦐 Request Free Sample on WhatsApp →</a>
+      <button type="button" class="btn-primary" onclick="openSample()" style="border:0">🦐 Request My Free Sample →</button>
       <span class="sample-fine">Available to every farmer who books a consultation. Sample size depends on the hatchery.</span>
     </div>
   </div>
@@ -1313,44 +1413,68 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
     <p class="sec-sub reveal">From your first message to a successful harvest — every step guided by a real human expert.</p>
 
     <div class="steps-grid">
-      <div class="step-card reveal">
-        <div class="step-circle">01</div>
-        <div>
+      <div class="step-card s1 reveal">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div class="step-head">
+          <div class="step-circle" aria-hidden="true">📝</div>
           <div class="step-time">2 minutes</div>
-          <div class="step-title">Share your requirement</div>
-          <div class="step-desc">Tell us your pond size, stocking date, PL quantity, and state. Fill the form below or simply WhatsApp us — whichever is easier.</div>
         </div>
+        <div class="step-label">Step 01</div>
+        <div class="step-title">Share your requirement</div>
+        <div class="step-desc">Tell us your <b>pond size, stocking date, PL quantity, and state</b>. Fill the form below or simply WhatsApp us — whichever is easier.</div>
+        <div class="step-get"><strong>✅ You get:</strong> <span>A confirmed request — no forms to print, no office visit.</span></div>
       </div>
-      <div class="step-card reveal">
-        <div class="step-circle">02</div>
-        <div>
+      <div class="step-card s2 reveal">
+        <span class="step-num" aria-hidden="true">02</span>
+        <div class="step-head">
+          <div class="step-circle" aria-hidden="true">📞</div>
           <div class="step-time">Within 2 hours</div>
-          <div class="step-title">Expert calls you</div>
-          <div class="step-desc">A trained aquaculture consultant calls in Tamil, Telugu, or English to understand your farm conditions, water quality, past problems, and budget.</div>
         </div>
+        <div class="step-label">Step 02</div>
+        <div class="step-title">Expert calls you</div>
+        <div class="step-desc">A trained aquaculture consultant calls in <b>Tamil, Telugu, or English</b> to understand your farm conditions, water quality, past problems, and budget.</div>
+        <div class="step-get"><strong>✅ You get:</strong> <span>Honest advice from a real person who knows ponds.</span></div>
       </div>
-      <div class="step-card reveal">
-        <div class="step-circle">03</div>
-        <div>
+      <div class="step-card s3 reveal">
+        <span class="step-num" aria-hidden="true">03</span>
+        <div class="step-head">
+          <div class="step-circle" aria-hidden="true">🔬</div>
           <div class="step-time">Within 24 hours</div>
-          <div class="step-title">We compare and verify</div>
-          <div class="step-desc">We screen 50+ hatcheries, verify PCR reports and certifications, check survival history, and shortlist the 2–3 best options for your specific requirement.</div>
         </div>
+        <div class="step-label">Step 03</div>
+        <div class="step-title">We compare and verify</div>
+        <div class="step-desc">We screen <b>50+ hatcheries</b>, verify PCR reports and certifications, check survival history, and shortlist the <b>2–3 best options</b> for your specific requirement.</div>
+        <div class="step-get"><strong>✅ You get:</strong> <span>Only PCR-checked, verified hatcheries reach you.</span></div>
       </div>
-      <div class="step-card reveal">
-        <div class="step-circle">04</div>
-        <div>
+      <div class="step-card s4 reveal">
+        <span class="step-num" aria-hidden="true">04</span>
+        <div class="step-head">
+          <div class="step-circle" aria-hidden="true">🤝</div>
           <div class="step-time">You decide</div>
-          <div class="step-title">Choose with full information</div>
-          <div class="step-desc">We send a clear comparison — price, certifications, survival history, delivery timeline, and our honest recommendation. You pick. No pressure, ever.</div>
         </div>
+        <div class="step-label">Step 04</div>
+        <div class="step-title">Choose with full information</div>
+        <div class="step-desc">We send a clear comparison — <b>price, certifications, survival history, delivery timeline</b>, and our honest recommendation. You pick. No pressure, ever.</div>
+        <div class="step-get"><strong>✅ You get:</strong> <span>A side-by-side comparison on WhatsApp.</span></div>
       </div>
-      <div class="step-card reveal">
-        <div class="step-circle">05</div>
-        <div>
+      <div class="step-card s5 reveal">
+        <span class="step-num" aria-hidden="true">05</span>
+        <div class="step-head">
+          <div class="step-circle" aria-hidden="true">🦐</div>
           <div class="step-time">Season-long</div>
-          <div class="step-title">Booking + ongoing support</div>
-          <div class="step-desc">We confirm booking, coordinate transport, and follow up at Day 3, 7, and 14 to monitor survival. Disease alerts continue through your full harvest cycle.</div>
+        </div>
+        <div class="step-label">Step 05</div>
+        <div class="step-title">Booking + ongoing support</div>
+        <div class="step-desc">We confirm booking, coordinate transport, and follow up at <b>Day 3, 7, and 14</b> to monitor survival. Disease alerts continue through your full harvest cycle.</div>
+        <div class="step-get"><strong>✅ You get:</strong> <span>A partner who stays with you till harvest.</span></div>
+      </div>
+      <div class="step-card step-cta reveal">
+        <div class="step-label" style="color:var(--teal-light)">Your turn</div>
+        <div class="step-title">Step 1 takes just 2 minutes.</div>
+        <div class="step-desc">Free for farmers, every season. Tell us what you need and an expert calls you back today.</div>
+        <div class="step-cta-btns">
+          <a href="#consult" class="a1">Start my request →</a>
+          <a href="https://wa.me/918838262061?text=Hi%2C+I+need+shrimp+seed" class="a2" target="_blank" rel="noopener noreferrer">💬 WhatsApp us</a>
         </div>
       </div>
     </div>
@@ -1827,6 +1951,66 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
 <a href="https://wa.me/918838262061?text=Hi%2C+I+need+help+finding+shrimp+seed+for+my+farm"
    class="wa-fab" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">💬</a>
 
+<!-- ══ FREE SAMPLE POPUP ══ -->
+<button class="sp-fab" id="spFab" type="button" onclick="openSample()" aria-haspopup="dialog">🎁 Free PL Sample</button>
+<div class="sp-overlay" id="spOverlay" aria-hidden="true">
+  <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="sp-h">
+    <button class="sp-close" type="button" onclick="closeSample()" aria-label="Close">×</button>
+    <div class="sp-top">
+      <span class="sp-badge">🎁 Free for farmers</span>
+      <h2 class="sp-h" id="sp-h">Get a <em>free PL sample</em> before you book</h2>
+      <p class="sp-sub">See the seed with your own eyes. We send a sample pack from the hatchery we shortlist — the PL is free, you pay only transport.</p>
+    </div>
+    <div id="spForm" class="sp-body">
+      <div class="sp-perks"><span>✓ PCR-checked hatchery</span><span>✓ No obligation</span><span>✓ Reply in 2 hrs</span></div>
+      <div class="form-group">
+        <label class="form-label" for="sp-name">Your name <span>*</span></label>
+        <input type="text" class="form-input" id="sp-name" placeholder="Your full name" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="sp-mobile">Mobile / WhatsApp <span>*</span></label>
+        <input type="tel" class="form-input" id="sp-mobile" placeholder="10-digit mobile" autocomplete="tel" inputmode="numeric" maxlength="10">
+      </div>
+      <div class="sp-row">
+        <div class="form-group">
+          <label class="form-label" for="sp-species">Species</label>
+          <select class="form-select" id="sp-species">
+            <option>Vannamei</option>
+            <option>Monodon</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sp-state">State <span>*</span></label>
+          <select class="form-select" id="sp-state">
+            <option value="">Select</option>
+            <option>Andhra Pradesh</option>
+            <option>Tamil Nadu</option>
+            <option>Odisha</option>
+            <option>West Bengal</option>
+            <option>Gujarat</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="sp-place">Village / District</label>
+        <input type="text" class="form-input" id="sp-place" placeholder="e.g. Marakkanam, Villupuram">
+      </div>
+      <div class="sp-err" id="spErr" role="alert"></div>
+      <button class="sp-submit" type="button" onclick="submitSample()">💬 Get My Free Sample on WhatsApp</button>
+      <p class="sp-fine">Sample size depends on the hatchery. Transport cost told upfront.</p>
+    </div>
+    <div id="spDone" class="sp-done" role="status" aria-live="polite">
+      <div class="sp-done-ico">✅</div>
+      <h3>Request sent!</h3>
+      <p>Send the WhatsApp message that just opened. Our advisor will call you within 2 hours to arrange your free sample.</p>
+    </div>
+  </div>
+</div>
+
 <script>
 /* Hamburger */
 const burger = document.getElementById('navBurger');
@@ -1914,6 +2098,74 @@ document.querySelectorAll('#req-form input, #req-form select').forEach(el => {
   el.addEventListener('input', updateSummary);
   el.addEventListener('change', updateSummary);
 });
+
+/* Free sample popup */
+const spOverlay = document.getElementById('spOverlay');
+let spLastFocus = null;
+function openSample() {
+  if (spOverlay.classList.contains('open')) return;
+  spLastFocus = document.activeElement;
+  spOverlay.classList.add('open');
+  spOverlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  try { sessionStorage.setItem('spShown', '1'); } catch (e) {}
+  setTimeout(() => {
+    if (document.getElementById('spForm').style.display !== 'none') document.getElementById('sp-name').focus();
+  }, 300);
+  if (window.gtag) gtag('event', 'sample_popup_open');
+}
+function closeSample() {
+  spOverlay.classList.remove('open');
+  spOverlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (spLastFocus) spLastFocus.focus();
+}
+spOverlay.addEventListener('click', e => { if (e.target === spOverlay) closeSample(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && spOverlay.classList.contains('open')) closeSample(); });
+
+(function autoOpenSample() {
+  try { if (sessionStorage.getItem('spShown') === '1') return; } catch (e) {}
+  let t;
+  const onScroll = () => {
+    const h = document.documentElement;
+    if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.4) fire();
+  };
+  const fire = () => {
+    window.removeEventListener('scroll', onScroll);
+    clearTimeout(t);
+    try { if (sessionStorage.getItem('spShown') === '1') return; } catch (e) {}
+    openSample();
+  };
+  t = setTimeout(fire, 15000);
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+function submitSample() {
+  const v = id => document.getElementById(id).value.trim();
+  const name = v('sp-name'), mob = v('sp-mobile').replace(/\D/g, ''), state = v('sp-state');
+  const species = v('sp-species'), place = v('sp-place');
+  const err = document.getElementById('spErr');
+  let msg = '';
+  if (!name || !mob || !state) msg = 'Please fill in your name, mobile and state.';
+  else if (!/^[6-9]\d{9}$/.test(mob)) msg = 'Please enter a valid 10-digit Indian mobile number.';
+  if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  const lines = [
+    '🎁 *Free PL Sample Request*',
+    '',
+    `👤 *Name:* ${name}`,
+    `📱 *Mobile:* ${mob}`,
+    `🦐 *Species:* ${species}`,
+    `📍 *State:* ${state}`,
+    place ? `🏡 *Village/District:* ${place}` : '',
+  ].filter(Boolean).join('\n');
+  window.open('https://wa.me/918838262061?text=' + encodeURIComponent(lines), '_blank');
+  if (window.gtag) gtag('event', 'sample_request_submit', { species, state });
+
+  document.getElementById('spForm').style.display = 'none';
+  document.getElementById('spDone').style.display = 'block';
+}
 
 function submitForm() {
   const name  = val('f-name');
