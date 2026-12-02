@@ -665,6 +665,12 @@ section{padding:88px 20px}
 /* ═══════════════════════════════════
    CTA BANNER
 ═══════════════════════════════════ */
+.map-sec{border-top:1px solid var(--border)}
+.map-wrap{margin-top:32px;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,.06);aspect-ratio:16/9;min-height:320px}
+.map-wrap iframe{display:block;width:100%;height:100%;border:0}
+.map-meta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px;font-size:14px;color:var(--text-body)}
+.map-meta a{color:var(--teal);font-weight:600}
+@media(max-width:639px){.map-wrap{aspect-ratio:4/5}}
 .cta-banner{
   background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 55%,#1B3A6B 100%);
   padding:88px 20px;text-align:center;position:relative;overflow:hidden;
@@ -1708,6 +1714,22 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
         </button>
         <div class="faq-ans">For most coastal states (AP, TN, Odisha), we can confirm availability and arrange delivery within 48–72 hours of your enquiry — depending on your stocking date and hatchery availability.</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOCATION MAP ══ -->
+<section id="visit" class="map-sec" aria-labelledby="map-h">
+  <div class="mx">
+    <div class="eyebrow reveal">Visit Us</div>
+    <h2 class="sec-h reveal" id="map-h">Find Brinely in <em>Marakkanam, Tamil Nadu</em></h2>
+    <p class="sec-sub reveal">Salt Road, Marakkanam Post &amp; Taluk, Marakkanam, Tamil Nadu 604303 — close to the hatchery belt of coastal Puducherry.</p>
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3899.6919362496797!2d79.94501317482778!3d12.20135258804785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53730f53ef52f7%3A0x7ca6050d4b678963!2sBrinely%20-%20Better%20Seed%20Better%20Harvest!5e0!3m2!1sen!2sin!4v1796224793831!5m2!1sen!2sin" title="Brinely location on Google Maps" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="map-meta reveal">
+      <a href="https://maps.app.goo.gl/QpSH5zhLcHWuBtba9" target="_blank" rel="noopener noreferrer">📍 Open in Google Maps →</a>
+      <a href="https://wa.me/918838262061?text=Hi%2C+I+want+to+visit+Brinely" target="_blank" rel="noopener noreferrer">💬 WhatsApp before visiting</a>
     </div>
   </div>
 </section>
