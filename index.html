@@ -9,6 +9,12 @@
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="lgSjCmoXBwcU-qgn_8DVylC1MGxV__3KrGbJxz0diHg">
 <link rel="canonical" href="https://brinely.in/">
+<link rel="alternate" hreflang="en" href="https://brinely.in/">
+<link rel="alternate" hreflang="ta" href="https://brinely.in/ta/">
+<link rel="alternate" hreflang="te" href="https://brinely.in/te/">
+<link rel="alternate" hreflang="ml" href="https://brinely.in/ml/">
+<link rel="alternate" hreflang="hi" href="https://brinely.in/hi/">
+<link rel="alternate" hreflang="x-default" href="https://brinely.in/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brinely.in/">
@@ -151,6 +157,33 @@ nav{
 .nav-links a:hover{color:var(--navy)}
 
 .nav-right{display:flex;align-items:center;gap:10px}
+/* Language switcher */
+.lang-sw{position:relative}
+.lang-sw summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;
+  padding:8px 12px;border:1.5px solid var(--border-t);border-radius:var(--rs);
+  font-size:12px;font-weight:700;color:var(--navy);background:#fff;white-space:nowrap;
+}
+.lang-sw summary::-webkit-details-marker{display:none}
+.lang-sw summary::after{content:'▾';font-size:10px;color:var(--teal-dark)}
+.lang-menu{
+  position:absolute;right:0;top:calc(100% + 6px);z-index:600;min-width:160px;
+  display:flex;flex-direction:column;padding:6px;
+  background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh-lg);
+}
+.lang-menu a{padding:10px 12px;border-radius:8px;font-size:15px;font-weight:600;color:var(--text-body)}
+.lang-menu a:hover{background:var(--teal-bg);color:var(--navy)}
+.lang-menu a[aria-current]{color:var(--teal-dark);background:var(--teal-bg2)}
+@media(max-width:479px){.lang-sw .lang-cur{display:none}.btn-nav{display:none}}
+.hero-langs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;font-size:13px;color:var(--text-muted)}
+.hero-langs a{
+  padding:6px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--border-t);
+  font-size:14px;font-weight:700;color:var(--navy);transition:background .2s,border-color .2s;
+}
+.hero-langs a:hover{background:var(--teal-bg);border-color:var(--teal)}
+.hero-langs a[aria-current]{display:none}
+
+
 .btn-nav{
   background:var(--teal);color:#fff;border:none;border-radius:var(--rs);
   padding:10px 20px;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
@@ -505,11 +538,11 @@ section{padding:88px 20px}
 .step-desc{font-size:14px;color:var(--text-body);line-height:1.8}
 .step-desc b{color:var(--navy)}
 .step-get{
-  margin-top:auto;display:flex;gap:8px;align-items:flex-start;
+  margin-top:auto;display:block;overflow-wrap:break-word;
   background:var(--acc-bg);border-left:3px solid var(--acc);border-radius:10px;
   padding:10px 12px;font-size:13px;color:var(--text);line-height:1.6;
 }
-.step-get strong{color:var(--acc);white-space:nowrap}
+.step-get strong{color:var(--acc);margin-right:4px}
 .step-card.s1{--acc:#00A896;--acc-bg:#E6FAF8}
 .step-card.s2{--acc:#2563EB;--acc-bg:#EFF6FF}
 .step-card.s3{--acc:#D97706;--acc-bg:#FFFBEB}
@@ -1063,6 +1096,16 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
   </div>
 
   <div class="nav-right">
+    <details class="lang-sw">
+      <summary aria-label="Change language">🌐 <span class="lang-cur" translate="no">English</span></summary>
+      <div class="lang-menu" translate="no">
+        <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="ta/" hreflang="ta" lang="ta">தமிழ்</a>
+        <a href="te/" hreflang="te" lang="te">తెలుగు</a>
+        <a href="ml/" hreflang="ml" lang="ml">മലയാളം</a>
+        <a href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
+      </div>
+    </details>
     <a href="#consult" class="btn-nav">Book Free Consultation</a>
     <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -1083,6 +1126,16 @@ footer{background:var(--navy-dark);padding:64px 20px 32px}
 <section class="hero" aria-labelledby="hero-h1">
   <div class="hero-wrap">
   <div class="hero-inner">
+    <div class="hero-langs">
+      <span>Read in your language:</span>
+      <span class="hero-langs-list" translate="no">
+        <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="ta/" hreflang="ta" lang="ta">தமிழ்</a>
+        <a href="te/" hreflang="te" lang="te">తెలుగు</a>
+        <a href="ml/" hreflang="ml" lang="ml">മലയാളം</a>
+        <a href="hi/" hreflang="hi" lang="hi">हिन्दी</a>
+      </span>
+    </div>
     <div class="hero-tag">
       <span class="tag-dot" aria-hidden="true"></span>
       India's First Honest Shrimp Advisory
@@ -2046,7 +2099,7 @@ const LEADS_URL = 'https://script.google.com/macros/s/AKfycbxIktLQkFEVb6i8e5zdcU
 function saveLead(source, data) {
   if (!/^https:\/\/script\.google\.com\//.test(LEADS_URL)) return;
   const payload = JSON.stringify(Object.assign({
-    source,
+    source: PAGE_LANG === 'en' ? source : `${source} [${LANG_NAME}]`,
     page: location.href,
     ua: navigator.userAgent,
   }, data));
@@ -2069,6 +2122,7 @@ function heroQuote() {
     qty   ? `🔢 *Quantity:* ${qty} lakh PL` : '',
     state ? `📍 *State:* ${state}`          : '',
     sample ? '🎁 *Please send me a free sample first*' : '',
+    waLang(),
   ].filter(Boolean).join('\n');
   saveLead('Hero quick form', { species, qty, state, sample: sample ? 'Yes' : 'No' });
   window.open('https://wa.me/918838262061?text=' + encodeURIComponent(lines), '_blank');
@@ -2081,20 +2135,25 @@ function seedSpec() {
   return {species, qty, pl, brood, sal};
 }
 
+const UI = {"empty":"Fill the form — your request summary appears here.","pcr":"PCR report sent to your WhatsApp before dispatch.","lakh":"lakh","stage":"stage","broodstock":"broodstock","for":"for","water":"water","pond":"pond","in":"in","stocking":"stocking"};
+const PAGE_LANG = document.documentElement.lang || 'en';
+const LANG_NAME = {en:'English', ta:'Tamil', te:'Telugu', ml:'Malayalam', hi:'Hindi'}[PAGE_LANG] || PAGE_LANG;
+const waLang = () => PAGE_LANG === 'en' ? '' : `🌐 *Language:* ${LANG_NAME}`;
+
 function updateSummary() {
   const s = seedSpec();
   const parts = [];
-  if (s.qty || s.species) parts.push('<b>' + esc([s.qty && s.qty + ' lakh', s.species || 'PL'].filter(Boolean).join(' ')) + '</b>');
-  if (s.pl)    parts.push(`stage <b>${esc(s.pl)}</b>`);
-  if (s.brood) parts.push(`<b>${esc(s.brood)}</b> broodstock`);
-  if (s.sal)   parts.push(`for <b>${esc(s.sal)} ppt</b> water`);
+  if (s.qty || s.species) parts.push('<b>' + esc([s.qty && s.qty + ' ' + UI.lakh, s.species || 'PL'].filter(Boolean).join(' ')) + '</b>');
+  if (s.pl)    parts.push(`${UI.stage} <b>${esc(s.pl)}</b>`);
+  if (s.brood) parts.push(`<b>${esc(s.brood)}</b> ${UI.broodstock}`);
+  if (s.sal)   parts.push(`${UI.for} <b>${esc(s.sal)} ppt</b> ${UI.water}`);
   const state = val('f-state'), pond = val('f-pond'), date = val('f-date');
-  if (pond)  parts.push(`${esc(pond)} pond`);
-  if (state) parts.push(`in <b>${esc(state)}</b>`);
-  if (date)  parts.push(`stocking <b>${esc(date)}</b>`);
+  if (pond)  parts.push(`${esc(pond)} ${UI.pond}`);
+  if (state) parts.push(`${UI.in} <b>${esc(state)}</b>`);
+  if (date)  parts.push(`${UI.stocking} <b>${esc(date)}</b>`);
   document.getElementById('req-summary').innerHTML = parts.length
-    ? parts.join(' · ') + '<br>PCR report sent to your WhatsApp before dispatch.'
-    : '<span class="empty">Fill the form — your request summary appears here.</span>';
+    ? parts.join(' · ') + '<br>' + UI.pcr
+    : '<span class="empty">' + UI.empty + '</span>';
 }
 document.querySelectorAll('#req-form input, #req-form select').forEach(el => {
   el.addEventListener('input', updateSummary);
@@ -2155,6 +2214,7 @@ function submitSample() {
     `🦐 *Species:* ${species}`,
     state ? `📍 *State:* ${state}` : '',
     place ? `🏡 *Village/District:* ${place}` : '',
+    waLang(),
   ].filter(Boolean).join('\n');
   saveLead('Free sample popup', { name, mobile: mob, species, state, place, sample: 'Yes' });
   window.open('https://wa.me/918838262061?text=' + encodeURIComponent(lines), '_blank');
@@ -2189,6 +2249,7 @@ function submitForm() {
     s.brood   ? `🧬 *Broodstock:* ${s.brood}`     : '',
     s.sal     ? `💧 *Salinity:* ${s.sal} ppt`     : '',
     notes ? `📝 *Notes:* ${notes}`               : '',
+    waLang(),
   ].filter(Boolean).join('\n');
 
   saveLead('Consultation form', {
