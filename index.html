@@ -2050,12 +2050,13 @@ function saveLead(source, data) {
     page: location.href,
     ua: navigator.userAgent,
   }, data));
+  // No cookies: Apps Script fails for visitors signed in to Google (esp. several accounts).
   try {
-    const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
-    if (navigator.sendBeacon && navigator.sendBeacon(LEADS_URL, blob)) return;
+    fetch(LEADS_URL, {
+      method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload,
+    }).catch(() => {});
   } catch (e) {}
-  fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }).catch(() => {});
 }
 
 function heroQuote() {
